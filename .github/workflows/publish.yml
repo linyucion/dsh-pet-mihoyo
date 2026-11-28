@@ -1,0 +1,43 @@
+name: Publish to npm & Sync npmmirror
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Validate Plugin & Tarball Budget
+        run: |
+          npm test
+          npm run pack:check
+
+      - name: Publish to npmjs with SLSA Provenance
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Wait for npmjs tarball propagation & Sync to npmmirror
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          for i in $(seq 1 30); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://registry.npmjs.org/dsh-pet-mihoyo/-/dsh-pet-mihoyo-${VER}.tgz")
+            if [ "$STATUS" = "200" ]; then break; fi
+            sleep 4
+          done
+          curl -s -X PUT "https://r.cnpmjs.org/dsh-pet-mihoyo/sync?sync_upstream=true" || true
+          sleep 5
+          curl -s -X PUT "https://registry-direct.npmmirror.com/dsh-pet-mihoyo/sync?sync_upstream=true" || true

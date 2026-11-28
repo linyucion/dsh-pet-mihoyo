@@ -1,0 +1,77 @@
+{
+  "name": "dsh-pet-mihoyo",
+  "version": "1.0.0",
+  "description": "米哈游全宇宙 24fps 全透明桌面宠物扩展包（首发原神「火花骑士·可莉」+「琪花星烛·魔女可莉」双形态 34 条透明 WebM + 14 条可莉专属语音系统）for DeepSeek Harness / dsh-pet",
+  "icon": "icon.png",
+  "type": "module",
+  "license": "MIT",
+  "author": "linyucion",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linyucion/dsh-pet-mihoyo.git"
+  },
+  "homepage": "https://github.com/linyucion/dsh-pet-mihoyo#readme",
+  "bugs": {
+    "url": "https://github.com/linyucion/dsh-pet-mihoyo/issues"
+  },
+  "main": "./index.js",
+  "bin": {
+    "dsh-pet-mihoyo": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "src/",
+    "bin/",
+    "pet/*-config.json",
+    "pet/*-avatar.png",
+    "pet/klee-voices/*.mp3",
+    "cordis.patch.yml",
+    "icon.png",
+    "screenshots.json",
+    "install.ps1",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "test": "node scripts/validate-plugin.mjs --test",
+    "validate": "node scripts/validate-plugin.mjs",
+    "pack:check": "npm pack --dry-run",
+    "packs:publish": "node scripts/publish-asset-packs.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.1-rc.3": "compatible",
+        "0.2.2-rc.2": "compatible",
+        "0.2.2-rc.3": "compatible"
+      }
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-pet",
+    "desktop-pet",
+    "genshin-impact",
+    "mihoyo",
+    "hoyoverse",
+    "klee"
+  ]
+}

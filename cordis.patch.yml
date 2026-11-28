@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-pet-mihoyo
+      name: 'dsh-pet-mihoyo'
+      config:
+        pets: 'all'
+        enableDirector: true
